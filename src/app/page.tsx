@@ -29,7 +29,7 @@ export default function Home() {
               </CardHeader>
               <CardContent>
                 <p className="text-lg text-muted-foreground text-center">
-                  Our goal is to provide comprehensive and accessible information for TV repair, including and other essential specifications to empower technicians and enthusiasts alike.
+                  Our goal is to provide comprehensive and accessible information for TV repair, and other essential specifications to empower technicians and enthusiasts alike.
                 </p>
               </CardContent>
             </Card>
