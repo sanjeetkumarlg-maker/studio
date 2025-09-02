@@ -1,6 +1,7 @@
 
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 export default function Home() {
@@ -45,6 +46,13 @@ export default function Home() {
               className="rounded-xl shadow-2xl"
             />
           </div>
+        </div>
+
+        <div className="flex justify-center mt-8 md:mt-12">
+          <Button size="lg">
+            Next
+            <ArrowRight className="ml-2" />
+          </Button>
         </div>
       </div>
     </main>
