@@ -57,7 +57,7 @@ export default function Home() {
               alt="Technician repairing a TV"
               width={800}
               height={600}
-              data-ai-hint="broken television"
+              data-ai-hint="tv repair"
               className="rounded-xl shadow-2xl"
             />
           </div>
