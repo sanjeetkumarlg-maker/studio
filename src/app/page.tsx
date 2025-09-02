@@ -11,6 +11,9 @@ export default function Home() {
           <h1 className="text-4xl md:text-5xl font-bold text-primary">
             SVC DATA INFO
           </h1>
+          <p className="text-xl font-semibold text-muted-foreground mt-2">
+            HELPING HAND SANJEET SINGH
+          </p>
           <p className="text-muted-foreground mt-2 text-lg">
             Your one-stop solution for TV repair information.
           </p>
@@ -53,7 +56,7 @@ export default function Home() {
 
           <div className="flex items-center justify-center">
             <Image
-              src="https://picsum.photos/seed/tool/800/600"
+              src="https://picsum.photos/seed/repair/800/600"
               alt="Technician repairing a TV"
               width={800}
               height={600}
