@@ -9,7 +9,7 @@ export default function Home() {
       <div className="w-full max-w-6xl mx-auto">
         <header className="text-center mb-8 md:mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-primary">
-            RepairTV Service Data
+            SVC DATA INFO
           </h1>
           <p className="text-muted-foreground mt-2 text-lg">
             Your one-stop solution for TV repair information.
@@ -53,7 +53,7 @@ export default function Home() {
 
           <div className="flex items-center justify-center">
             <Image
-              src="https://picsum.photos/seed/electronics/800/600"
+              src="https://picsum.photos/seed/tool/800/600"
               alt="Technician repairing a TV"
               width={800}
               height={600}
