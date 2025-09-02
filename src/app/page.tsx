@@ -24,39 +24,20 @@ export default function Home() {
             <Card className="shadow-lg rounded-xl">
               <CardHeader>
                 <CardTitle className="text-2xl text-center font-semibold text-foreground">
-                  Available SVC Data
+                  Our Goal
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-4 text-lg">
-                  <li className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
-                    <CheckCircle2 className="h-6 w-6 text-accent" />
-                    <span>Panel Data</span>
-                  </li>
-                  <li className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
-                    <CheckCircle2 className="h-6 w-6 text-accent" />
-                    <span>Mainboard Schematics</span>
-                  </li>
-                  <li className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
-                    <CheckCircle2 className="h-6 w-6 text-accent" />
-                    <span>Power Supply Specs</span>
-                  </li>
-                  <li className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
-                    <CheckCircle2 className="h-6 w-6 text-accent" />
-                    <span>T-Con Board Information</span>
-                  </li>
-                   <li className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
-                    <CheckCircle2 className="h-6 w-6 text-accent" />
-                    <span>Backlight Information</span>
-                  </li>
-                </ul>
+                <p className="text-lg text-muted-foreground text-center">
+                  Our goal is to provide comprehensive and accessible information for TV repair, including panel data, schematics, and other essential specifications to empower technicians and enthusiasts alike.
+                </p>
               </CardContent>
             </Card>
           </div>
 
           <div className="flex items-center justify-center">
             <Image
-              src="https://picsum.photos/seed/repair/800/600"
+              src="https://picsum.photos/seed/technician/800/600"
               alt="Technician repairing a TV"
               width={800}
               height={600}
