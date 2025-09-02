@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -38,7 +39,7 @@ export default function Home() {
 
           <div className="flex items-center justify-center">
             <Image
-              src="https://picsum.photos/seed/technician/800/600"
+              src="https://picsum.photos/seed/repair-person/800/600"
               alt="Technician repairing a TV"
               width={800}
               height={600}
@@ -49,9 +50,11 @@ export default function Home() {
         </div>
 
         <div className="flex justify-center mt-8 md:mt-12">
-          <Button size="lg">
-            Next
-            <ArrowRight className="ml-2" />
+          <Button asChild size="lg">
+            <Link href="/login">
+              Next
+              <ArrowRight className="ml-2" />
+            </Link>
           </Button>
         </div>
       </div>
