@@ -53,11 +53,11 @@ export default function Home() {
 
           <div className="flex items-center justify-center">
             <Image
-              src="https://picsum.photos/600/400"
+              src="https://picsum.photos/800/600"
               alt="Technician repairing a TV"
-              width={600}
-              height={400}
-              data-ai-hint="tv repair"
+              width={800}
+              height={600}
+              data-ai-hint="broken television"
               className="rounded-xl shadow-2xl"
             />
           </div>
