@@ -1,60 +1,67 @@
 
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
-import { Tv } from "lucide-react";
-import NetworkStatus from "@/components/network-status";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CheckCircle2 } from "lucide-react";
+import Image from "next/image";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4 font-body">
-      <div className="w-full max-w-2xl">
-        <header className="text-center mb-6">
-          <p className="text-sm font-semibold text-primary/80 tracking-widest uppercase">
-            SVC DATA INFO HELPING HAND
-          </p>
-          <h1 className="text-2xl font-bold text-foreground mt-1">
-            SANJEET SINGH
+    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4 md:p-8 font-body">
+      <div className="w-full max-w-6xl mx-auto">
+        <header className="text-center mb-8 md:mb-12">
+          <h1 className="text-4xl md:text-5xl font-bold text-primary">
+            RepairTV Service Data
           </h1>
+          <p className="text-muted-foreground mt-2 text-lg">
+            Your one-stop solution for TV repair information.
+          </p>
         </header>
 
-        <Card className="w-full shadow-2xl rounded-2xl overflow-hidden">
-          <CardHeader className="text-center bg-card/50 pt-8">
-            <div className="flex justify-center items-center gap-3 mb-2">
-              <Tv className="h-10 w-10 text-primary" />
-              <CardTitle className="text-4xl font-extrabold text-primary">RepairTV</CardTitle>
-            </div>
-            <CardDescription className="text-muted-foreground pt-1">
-              All your service data information in one place.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="p-8">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-foreground">SVC Data Info</h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="flex items-center justify-between p-4 border rounded-lg bg-background shadow-sm">
-                <Label htmlFor="panel-check" className="text-lg font-medium text-foreground">Panel Check</Label>
-                <Switch id="panel-check" className="data-[state=checked]:bg-accent" />
-              </div>
-              <div className="flex items-center justify-between p-4 border rounded-lg bg-background shadow-sm">
-                <Label htmlFor="mainboard-check" className="text-lg font-medium text-foreground">Mainboard Check</Label>
-                <Switch id="mainboard-check" defaultChecked className="data-[state=checked]:bg-accent"/>
-              </div>
-              <div className="flex items-center justify-between p-4 border rounded-lg bg-background shadow-sm">
-                <Label htmlFor="power-supply-check" className="text-lg font-medium text-foreground">Power Supply Check</Label>
-                <Switch id="power-supply-check" className="data-[state=checked]:bg-accent"/>
-              </div>
-              <div className="flex items-center justify-between p-4 border rounded-lg bg-background shadow-sm">
-                <Label htmlFor="t-con-check" className="text-lg font-medium text-foreground">T-Con Board Check</Label>
-                <Switch id="t-con-check" defaultChecked className="data-[state=checked]:bg-accent"/>
-              </div>
-            </div>
-          </CardContent>
-          <CardFooter className="flex justify-center items-center p-4 bg-muted/30 border-t">
-            <NetworkStatus />
-          </CardFooter>
-        </Card>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+          <div className="flex flex-col justify-center">
+            <Card className="shadow-lg rounded-xl">
+              <CardHeader>
+                <CardTitle className="text-2xl text-center font-semibold text-foreground">
+                  Available SVC Data
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-4 text-lg">
+                  <li className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
+                    <CheckCircle2 className="h-6 w-6 text-accent" />
+                    <span>Panel Data</span>
+                  </li>
+                  <li className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
+                    <CheckCircle2 className="h-6 w-6 text-accent" />
+                    <span>Mainboard Schematics</span>
+                  </li>
+                  <li className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
+                    <CheckCircle2 className="h-6 w-6 text-accent" />
+                    <span>Power Supply Specs</span>
+                  </li>
+                  <li className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
+                    <CheckCircle2 className="h-6 w-6 text-accent" />
+                    <span>T-Con Board Information</span>
+                  </li>
+                   <li className="flex items-center gap-3 p-3 bg-muted/30 rounded-lg">
+                    <CheckCircle2 className="h-6 w-6 text-accent" />
+                    <span>Backlight Information</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="flex items-center justify-center">
+            <Image
+              src="https://picsum.photos/600/400"
+              alt="Technician repairing a TV"
+              width={600}
+              height={400}
+              data-ai-hint="tv repair"
+              className="rounded-xl shadow-2xl"
+            />
+          </div>
+        </div>
       </div>
     </main>
   );
