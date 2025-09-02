@@ -28,7 +28,11 @@ const loginFlow = ai.defineFlow(
     outputSchema: LoginOutputSchema,
   },
   async (input) => {
-    if (input.username === 'sanjeet' && input.password === 'MSE@1234') {
+    const isAdmin =
+      (input.username === 'sanjeet' && input.password === 'MSE@1234') ||
+      (input.username === 'vijay' && input.password === 'AGNI@1234');
+
+    if (isAdmin) {
       cookies().set('auth_token', 'admin_user', { secure: true, httpOnly: true });
       return { success: true };
     }
