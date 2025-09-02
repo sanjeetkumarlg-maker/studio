@@ -9,9 +9,6 @@ export default function Home() {
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4 md:p-8 font-body">
       <div className="w-full max-w-6xl mx-auto">
         <header className="text-center mb-8 md:mb-12">
-          <div className="flex justify-center mb-4">
-            <svg width="100" height="100" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M136.25 75C136.25 108.579 108.579 136.25 75 136.25C41.4213 136.25 13.75 108.579 13.75 75C13.75 41.4213 41.4213 13.75 75 13.75C108.579 13.75 13.75 41.4213 13.75 75" stroke="#483D8B" strokeWidth="12"/> <path d="M75 13.75C41.4213 13.75 13.75 41.4213 13.75 75C13.75 108.579 41.4213 136.25 75 136.25C108.579 136.25 136.25 108.579 136.25 75C136.25 41.4213 108.579 13.75 75 13.75" stroke="#483D8B" strokeWidth="12"/> <text x="50%" y="50%" textAnchor="middle" dominantBaseline="middle" fontFamily="Arial" fontSize="40" fill="#483D8B" fontWeight="bold">FAST</text> </svg>
-          </div>
           <h1 className="text-4xl md:text-5xl font-bold text-primary">
             SVC DATA INFO
           </h1>
