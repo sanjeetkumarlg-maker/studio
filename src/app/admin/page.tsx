@@ -1,11 +1,10 @@
-
 'use client';
 
 import { Button } from "@/components/ui/button";
 import { logout } from "@/ai/flows/auth-flow";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Tv, Wrench, FilePlus, Search, UserPlus, LogOut } from "lucide-react";
+import { Tv, Wrench, FilePlus, Search, LogOut } from "lucide-react";
 
 export default function AdminDashboardPage() {
     const router = useRouter();
@@ -30,12 +29,6 @@ export default function AdminDashboardPage() {
             </h1>
         </div>
         <div className="flex items-center gap-4">
-            <Button variant="ghost" className="text-white hover:bg-primary-dark" asChild>
-                <Link href="/admin/create-user">
-                    <UserPlus className="mr-2 h-5 w-5" />
-                    Create User
-                </Link>
-            </Button>
             <Button variant="ghost" className="text-white hover:bg-primary-dark" onClick={handleLogout}>
                 <LogOut className="mr-2 h-5 w-5" />
                 Logout

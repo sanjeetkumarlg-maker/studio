@@ -47,44 +47,6 @@ const loginFlow = ai.defineFlow(
 );
 
 
-const CreateUserInputSchema = z.object({
-  username: z.string(),
-  password: z.string(),
-});
-export type CreateUserInput = z.infer<typeof CreateUserInputSchema>;
-
-const CreateUserOutputSchema = z.object({
-    success: z.boolean(),
-    message: z.string().optional(),
-});
-export type CreateUserOutput = z.infer<typeof CreateUserOutputSchema>;
-
-export async function createUser(input: CreateUserInput): Promise<CreateUserOutput> {
-    return createUserFlow(input);
-}
-
-const createUserFlow = ai.defineFlow(
-    {
-        name: 'createUserFlow',
-        inputSchema: CreateUserInputSchema,
-        outputSchema: CreateUserOutputSchema,
-    },
-    async (input) => {
-        const authToken = cookies().get('auth_token')?.value;
-        if (!authToken || authToken !== 'admin_user') {
-            return { success: false, message: 'Unauthorized. Only admins can create users.' };
-        }
-
-        if (users.some(u => u.username === input.username)) {
-            return { success: false, message: `User ${input.username} already exists.` };
-        }
-        users.push({ username: input.username, password: input.password });
-        console.log('Current users:', users.map(u => u.username));
-        return { success: true, message: `User ${input.username} created successfully.` };
-    }
-);
-
-
 const LogoutOutputSchema = z.object({
   success: z.boolean(),
 });
