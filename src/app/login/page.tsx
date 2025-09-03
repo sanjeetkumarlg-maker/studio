@@ -45,9 +45,14 @@ export default function LoginPage() {
                 <Tv className="h-10 w-10 text-gray-800" />
             </div>
         </div>
-        <h1 className="text-5xl font-bold text-white ml-4">
-          SVC DATA INFO
-        </h1>
+        <div className="ml-4">
+          <h1 className="text-5xl font-bold text-white">
+            SVC DATA INFO
+          </h1>
+          <p className="text-xl font-semibold text-white mt-1">
+            HELPING HAND SANJEET SINGH
+          </p>
+        </div>
       </header>
       <main className="flex-grow flex items-center justify-center">
         <Card className="w-full max-w-md shadow-2xl">

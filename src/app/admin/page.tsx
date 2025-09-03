@@ -16,9 +16,14 @@ export default function AdminDashboardPage() {
                     <Tv className="h-8 w-8 text-gray-800" />
                 </div>
             </div>
-            <h1 className="text-4xl font-bold text-white">
-              SVC DATA INFO
-            </h1>
+            <div>
+              <h1 className="text-4xl font-bold text-white">
+                SVC DATA INFO
+              </h1>
+              <p className="text-lg font-semibold text-white">
+                HELPING HAND SANJEET SINGH
+              </p>
+            </div>
         </div>
         <div className="flex items-center gap-4">
             <LogoutButton />
