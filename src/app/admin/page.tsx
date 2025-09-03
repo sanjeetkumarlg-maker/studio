@@ -1,18 +1,10 @@
-'use client';
 
 import { Button } from "@/components/ui/button";
-import { logout } from "@/ai/flows/auth-flow";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Tv, Wrench, FilePlus, Search, LogOut } from "lucide-react";
+import { Tv, Wrench, FilePlus, Search } from "lucide-react";
+import LogoutButton from "./LogoutButton";
 
 export default function AdminDashboardPage() {
-    const router = useRouter();
-
-    const handleLogout = async () => {
-        await logout();
-        router.push('/login');
-    };
 
   return (
     <div className="flex flex-col min-h-screen" style={{ backgroundColor: 'hsl(215, 79%, 51%)' }}>
@@ -29,10 +21,7 @@ export default function AdminDashboardPage() {
             </h1>
         </div>
         <div className="flex items-center gap-4">
-            <Button variant="ghost" className="text-white hover:bg-primary-dark" onClick={handleLogout}>
-                <LogOut className="mr-2 h-5 w-5" />
-                Logout
-            </Button>
+            <LogoutButton />
         </div>
       </header>
       <main className="flex-grow flex flex-col items-center justify-center p-4 relative">

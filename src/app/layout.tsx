@@ -1,5 +1,7 @@
 import type {Metadata} from 'next';
 import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
+import NetworkStatus from '@/components/network-status';
 
 export const metadata: Metadata = {
   title: 'Firebase Studio App',
@@ -18,7 +20,13 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased">
+        {children}
+        <Toaster />
+        <div className="fixed bottom-4 right-4 z-50">
+          <NetworkStatus />
+        </div>
+        </body>
     </html>
   );
 }
