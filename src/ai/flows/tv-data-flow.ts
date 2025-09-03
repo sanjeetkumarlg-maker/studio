@@ -10,6 +10,7 @@ export const TVDataSchema = z.object({
   tvModel: z.string(),
   tvSerial: z.string(),
   pcbNo: z.string(),
+  code: z.string(),
 });
 export type TVData = z.infer<typeof TVDataSchema>;
 
@@ -77,7 +78,8 @@ const searchTVDataFlow = ai.defineFlow(
             entry.companyName.toLowerCase().includes(query) ||
             entry.tvModel.toLowerCase().includes(query) ||
             entry.tvSerial.toLowerCase().includes(query) ||
-            entry.pcbNo.toLowerCase().includes(query)
+            entry.pcbNo.toLowerCase().includes(query) ||
+            entry.code.toLowerCase().includes(query)
         );
         return { results };
     }

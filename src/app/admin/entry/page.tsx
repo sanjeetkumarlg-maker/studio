@@ -15,22 +15,24 @@ export default function EntryPage() {
     const [tvModel, setTvModel] = useState('');
     const [tvSerial, setTvSerial] = useState('');
     const [pcbNo, setPcbNo] = useState('');
+    const [code, setCode] = useState('');
     const [message, setMessage] = useState('');
 
     const handleAddEntry = async () => {
         setMessage('');
-        if (!companyName || !tvModel || !tvSerial || !pcbNo) {
+        if (!companyName || !tvModel || !tvSerial || !pcbNo || !code) {
             setMessage('Please enter all TV details.');
             return;
         }
         try {
-            const result = await addTVData({ companyName, tvModel, tvSerial, pcbNo });
+            const result = await addTVData({ companyName, tvModel, tvSerial, pcbNo, code });
             if (result.success) {
                 setMessage(result.message || 'Entry added successfully!');
                 setCompanyName('');
                 setTvModel('');
                 setTvSerial('');
                 setPcbNo('');
+                setCode('');
             } else {
                 setMessage(result.message || 'Failed to add entry.');
             }
@@ -94,6 +96,15 @@ export default function EntryPage() {
                             placeholder="Enter PCB number" 
                             value={pcbNo}
                             onChange={(e) => setPcbNo(e.target.value)}
+                        />
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="code">Code</Label>
+                        <Input 
+                            id="code" 
+                            placeholder="Enter code" 
+                            value={code}
+                            onChange={(e) => setCode(e.target.value)}
                         />
                     </div>
                     <Button className="w-full" onClick={handleAddEntry}>
