@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -10,17 +11,19 @@ import { useState } from "react";
 
 export default function EntryPage() {
     const [companyName, setCompanyName] = useState('');
+    const [tvModel, setTvModel] = useState('');
     const [message, setMessage] = useState('');
 
-    const handleAddCompany = async () => {
+    const handleAddEntry = async () => {
         setMessage('');
-        if (!companyName) {
-            setMessage('Please enter a company name.');
+        if (!companyName || !tvModel) {
+            setMessage('Please enter a company name and TV model.');
             return;
         }
-        // For now, this just simulates adding the company
-        setMessage(`Successfully added company: ${companyName}`);
+        // For now, this just simulates adding the entry
+        setMessage(`Successfully added entry: ${companyName} - ${tvModel}`);
         setCompanyName('');
+        setTvModel('');
     };
 
   return (
@@ -39,7 +42,7 @@ export default function EntryPage() {
                 <div className="flex items-center justify-center mb-2">
                     <PlusCircle className="h-8 w-8 text-primary" />
                 </div>
-                <CardTitle className="text-center">Add TV Company</CardTitle>
+                <CardTitle className="text-center">Add TV Data</CardTitle>
             </CardHeader>
             <CardContent>
                 {message && <p className="text-center text-sm mb-4">{message}</p>}
@@ -53,8 +56,17 @@ export default function EntryPage() {
                             onChange={(e) => setCompanyName(e.target.value)}
                         />
                     </div>
-                    <Button className="w-full" onClick={handleAddCompany}>
-                        Add Company
+                    <div className="grid gap-2">
+                        <Label htmlFor="tv-model">TV Model</Label>
+                        <Input 
+                            id="tv-model" 
+                            placeholder="Enter TV model" 
+                            value={tvModel}
+                            onChange={(e) => setTvModel(e.target.value)}
+                        />
+                    </div>
+                    <Button className="w-full" onClick={handleAddEntry}>
+                        Add Entry
                     </Button>
                 </div>
             </CardContent>
