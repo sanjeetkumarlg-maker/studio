@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from "@/components/ui/button";
@@ -14,24 +13,26 @@ export default function CreateUserPage() {
     const [newUsername, setNewUsername] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [message, setMessage] = useState('');
+    const [isSuccess, setIsSuccess] = useState(false);
 
     const handleCreateUser = async () => {
         setMessage('');
+        setIsSuccess(false);
         if (!newUsername || !newPassword) {
             setMessage('Please enter a username and password.');
             return;
         }
         try {
             const result = await createUser({ username: newUsername, password: newPassword });
+            setMessage(result.message || (result.success ? 'User created successfully!' : 'Failed to create user.'));
+            setIsSuccess(result.success);
             if (result.success) {
-                setMessage(result.message || 'User created successfully!');
                 setNewUsername('');
                 setNewPassword('');
-            } else {
-                setMessage(result.message || 'Failed to create user.');
             }
         } catch (e) {
             setMessage('An error occurred while creating the user.');
+            setIsSuccess(false);
         }
     }
 
@@ -57,7 +58,11 @@ export default function CreateUserPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4">
-            {message && <p className="text-center text-sm">{message}</p>}
+            {message && (
+              <p className={`text-center text-sm ${isSuccess ? 'text-green-600' : 'text-red-500'}`}>
+                {message}
+              </p>
+            )}
             <div className="grid gap-2">
               <Label htmlFor="new-username">Username</Label>
               <Input id="new-username" placeholder="Enter new username" value={newUsername} onChange={(e) => setNewUsername(e.target.value)} />

@@ -1,4 +1,3 @@
-
 'use server';
 
 import { ai } from '@/ai/genkit';
@@ -71,6 +70,11 @@ const createUserFlow = ai.defineFlow(
         outputSchema: CreateUserOutputSchema,
     },
     async (input) => {
+        const authToken = cookies().get('auth_token')?.value;
+        if (!authToken || authToken !== 'admin_user') {
+            return { success: false, message: 'Unauthorized. Only admins can create users.' };
+        }
+
         if (users.some(u => u.username === input.username)) {
             return { success: false, message: `User ${input.username} already exists.` };
         }
