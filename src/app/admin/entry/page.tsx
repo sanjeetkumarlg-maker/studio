@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { ArrowLeft, PlusCircle } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { addTVData } from "@/ai/flows/tv-data-flow";
 
 export default function EntryPage() {
     const [companyName, setCompanyName] = useState('');
@@ -22,12 +23,20 @@ export default function EntryPage() {
             setMessage('Please enter all TV details.');
             return;
         }
-        // For now, this just simulates adding the entry
-        setMessage(`Successfully added entry: ${companyName} - ${tvModel} - ${tvSerial} - ${pcbNo}`);
-        setCompanyName('');
-        setTvModel('');
-        setTvSerial('');
-        setPcbNo('');
+        try {
+            const result = await addTVData({ companyName, tvModel, tvSerial, pcbNo });
+            if (result.success) {
+                setMessage(result.message || 'Entry added successfully!');
+                setCompanyName('');
+                setTvModel('');
+                setTvSerial('');
+                setPcbNo('');
+            } else {
+                setMessage(result.message || 'Failed to add entry.');
+            }
+        } catch (e) {
+            setMessage('An error occurred while adding the entry.');
+        }
     };
 
   return (
