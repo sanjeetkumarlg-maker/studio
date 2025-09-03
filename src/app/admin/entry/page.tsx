@@ -1,11 +1,28 @@
-
 'use client';
 
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { ArrowLeft, PlusCircle } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function EntryPage() {
+    const [companyName, setCompanyName] = useState('');
+    const [message, setMessage] = useState('');
+
+    const handleAddCompany = async () => {
+        setMessage('');
+        if (!companyName) {
+            setMessage('Please enter a company name.');
+            return;
+        }
+        // For now, this just simulates adding the company
+        setMessage(`Successfully added company: ${companyName}`);
+        setCompanyName('');
+    };
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="flex items-center justify-start p-6 bg-primary text-primary-foreground">
@@ -17,7 +34,31 @@ export default function EntryPage() {
         <h1 className="text-2xl font-bold">Data Entry</h1>
       </header>
       <main className="flex-grow flex items-center justify-center p-4">
-        <h2 className="text-3xl font-bold">Entry Page</h2>
+        <Card className="w-full max-w-md shadow-lg">
+            <CardHeader>
+                <div className="flex items-center justify-center mb-2">
+                    <PlusCircle className="h-8 w-8 text-primary" />
+                </div>
+                <CardTitle className="text-center">Add TV Company</CardTitle>
+            </CardHeader>
+            <CardContent>
+                {message && <p className="text-center text-sm mb-4">{message}</p>}
+                <div className="grid gap-4">
+                    <div className="grid gap-2">
+                        <Label htmlFor="company-name">Company Name</Label>
+                        <Input 
+                            id="company-name" 
+                            placeholder="Enter TV company name" 
+                            value={companyName}
+                            onChange={(e) => setCompanyName(e.target.value)}
+                        />
+                    </div>
+                    <Button className="w-full" onClick={handleAddCompany}>
+                        Add Company
+                    </Button>
+                </div>
+            </CardContent>
+        </Card>
       </main>
     </div>
   );
