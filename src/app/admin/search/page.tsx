@@ -8,7 +8,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ArrowLeft, Search } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { searchTVData, TVData } from "@/ai/flows/tv-data-flow";
+import { searchTVData } from "@/ai/flows/tv-data-flow";
+import type { TVData } from "@/ai/schemas/tv-data";
 
 export default function SearchPage() {
     const [query, setQuery] = useState('');
