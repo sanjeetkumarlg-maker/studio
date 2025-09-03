@@ -4,7 +4,6 @@ export const TVDataSchema = z.object({
   id: z.string(),
   companyName: z.string(),
   tvModel: z.string(),
-  tvSerial: z.string(),
   pcbNo: z.string(),
   code: z.string(),
 });

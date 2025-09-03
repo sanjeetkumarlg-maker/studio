@@ -13,24 +13,22 @@ import { addTVData } from "@/ai/flows/tv-data-flow";
 export default function EntryPage() {
     const [companyName, setCompanyName] = useState('');
     const [tvModel, setTvModel] = useState('');
-    const [tvSerial, setTvSerial] = useState('');
     const [pcbNo, setPcbNo] = useState('');
     const [code, setCode] = useState('');
     const [message, setMessage] = useState('');
 
     const handleAddEntry = async () => {
         setMessage('');
-        if (!companyName || !tvModel || !tvSerial || !pcbNo || !code) {
+        if (!companyName || !tvModel || !pcbNo || !code) {
             setMessage('Please enter all TV details.');
             return;
         }
         try {
-            const result = await addTVData({ companyName, tvModel, tvSerial, pcbNo, code });
+            const result = await addTVData({ companyName, tvModel, pcbNo, code });
             if (result.success) {
                 setMessage(result.message || 'Entry added successfully!');
                 setCompanyName('');
                 setTvModel('');
-                setTvSerial('');
                 setPcbNo('');
                 setCode('');
             } else {
@@ -78,15 +76,6 @@ export default function EntryPage() {
                             placeholder="Enter TV model" 
                             value={tvModel}
                             onChange={(e) => setTvModel(e.target.value)}
-                        />
-                    </div>
-                    <div className="grid gap-2">
-                        <Label htmlFor="tv-serial">TV Serial</Label>
-                        <Input 
-                            id="tv-serial" 
-                            placeholder="Enter TV serial" 
-                            value={tvSerial}
-                            onChange={(e) => setTvSerial(e.target.value)}
                         />
                     </div>
                     <div className="grid gap-2">

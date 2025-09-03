@@ -46,7 +46,7 @@ export default function SearchPage() {
                 <div className="flex w-full items-center space-x-2 mb-4">
                     <Input 
                         type="text" 
-                        placeholder="Search by Company, Model, Serial, PCB No., or Code"
+                        placeholder="Search by Company, Model, PCB No., or Code"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
@@ -64,7 +64,6 @@ export default function SearchPage() {
                                 <TableRow>
                                     <TableHead>Company Name</TableHead>
                                     <TableHead>TV Model</TableHead>
-                                    <TableHead>TV Serial</TableHead>
                                     <TableHead>PCB No.</TableHead>
                                     <TableHead>Code</TableHead>
                                 </TableRow>
@@ -74,7 +73,6 @@ export default function SearchPage() {
                                     <TableRow key={item.id}>
                                         <TableCell>{item.companyName}</TableCell>
                                         <TableCell>{item.tvModel}</TableCell>
-                                        <TableCell>{item.tvSerial}</TableCell>
                                         <TableCell>{item.pcbNo}</TableCell>
                                         <TableCell>{item.code}</TableCell>
                                     </TableRow>

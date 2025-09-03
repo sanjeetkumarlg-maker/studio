@@ -61,7 +61,6 @@ const searchTVDataFlow = ai.defineFlow(
         const results = tvDataStore.filter(entry => 
             entry.companyName.toLowerCase().includes(query) ||
             entry.tvModel.toLowerCase().includes(query) ||
-            entry.tvSerial.toLowerCase().includes(query) ||
             entry.pcbNo.toLowerCase().includes(query) ||
             entry.code.toLowerCase().includes(query)
         );
