@@ -12,18 +12,20 @@ import { useState } from "react";
 export default function EntryPage() {
     const [companyName, setCompanyName] = useState('');
     const [tvModel, setTvModel] = useState('');
+    const [tvSerial, setTvSerial] = useState('');
     const [message, setMessage] = useState('');
 
     const handleAddEntry = async () => {
         setMessage('');
-        if (!companyName || !tvModel) {
-            setMessage('Please enter a company name and TV model.');
+        if (!companyName || !tvModel || !tvSerial) {
+            setMessage('Please enter all TV details.');
             return;
         }
         // For now, this just simulates adding the entry
-        setMessage(`Successfully added entry: ${companyName} - ${tvModel}`);
+        setMessage(`Successfully added entry: ${companyName} - ${tvModel} - ${tvSerial}`);
         setCompanyName('');
         setTvModel('');
+        setTvSerial('');
     };
 
   return (
@@ -63,6 +65,15 @@ export default function EntryPage() {
                             placeholder="Enter TV model" 
                             value={tvModel}
                             onChange={(e) => setTvModel(e.target.value)}
+                        />
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="tv-serial">TV Serial</Label>
+                        <Input 
+                            id="tv-serial" 
+                            placeholder="Enter TV serial" 
+                            value={tvSerial}
+                            onChange={(e) => setTvSerial(e.target.value)}
                         />
                     </div>
                     <Button className="w-full" onClick={handleAddEntry}>
