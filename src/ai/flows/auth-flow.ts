@@ -2,7 +2,7 @@
 'use server';
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { z } from 'zod';
 import { cookies } from 'next/headers';
 
 const LoginInputSchema = z.object({
@@ -17,6 +17,13 @@ const LoginOutputSchema = z.object({
 });
 export type LoginOutput = z.infer<typeof LoginOutputSchema>;
 
+// In-memory user store. In a real app, use a database.
+const users = [
+  { username: 'sanjeet', password: 'MSE@1234' },
+  { username: 'vijay', password: 'AGNI@1234' },
+  { username: 'BR', password: 'GEHLOT@1234' },
+];
+
 export async function login(input: LoginInput): Promise<LoginOutput> {
   return loginFlow(input);
 }
@@ -28,12 +35,11 @@ const loginFlow = ai.defineFlow(
     outputSchema: LoginOutputSchema,
   },
   async (input) => {
-    const isAdmin =
-      (input.username === 'sanjeet' && input.password === 'MSE@1234') ||
-      (input.username === 'vijay' && input.password === 'AGNI@1234') ||
-      (input.username === 'BR' && input.password === 'GEHLOT@1234');
+    const user = users.find(
+      (u) => u.username === input.username && u.password === input.password
+    );
 
-    if (isAdmin) {
+    if (user) {
       cookies().set('auth_token', 'admin_user', { secure: true, httpOnly: true });
       return { success: true };
     }
@@ -65,9 +71,12 @@ const createUserFlow = ai.defineFlow(
         outputSchema: CreateUserOutputSchema,
     },
     async (input) => {
-        // TODO: Implement user creation logic, e.g., save to a database.
-        console.log(`Creating user: ${input.username}`);
-        return { success: true, message: `User ${input.username} created (simulation).` };
+        if (users.some(u => u.username === input.username)) {
+            return { success: false, message: `User ${input.username} already exists.` };
+        }
+        users.push({ username: input.username, password: input.password });
+        console.log('Current users:', users.map(u => u.username));
+        return { success: true, message: `User ${input.username} created successfully.` };
     }
 );
 
