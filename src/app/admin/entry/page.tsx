@@ -13,19 +13,21 @@ export default function EntryPage() {
     const [companyName, setCompanyName] = useState('');
     const [tvModel, setTvModel] = useState('');
     const [tvSerial, setTvSerial] = useState('');
+    const [pcbNo, setPcbNo] = useState('');
     const [message, setMessage] = useState('');
 
     const handleAddEntry = async () => {
         setMessage('');
-        if (!companyName || !tvModel || !tvSerial) {
+        if (!companyName || !tvModel || !tvSerial || !pcbNo) {
             setMessage('Please enter all TV details.');
             return;
         }
         // For now, this just simulates adding the entry
-        setMessage(`Successfully added entry: ${companyName} - ${tvModel} - ${tvSerial}`);
+        setMessage(`Successfully added entry: ${companyName} - ${tvModel} - ${tvSerial} - ${pcbNo}`);
         setCompanyName('');
         setTvModel('');
         setTvSerial('');
+        setPcbNo('');
     };
 
   return (
@@ -74,6 +76,15 @@ export default function EntryPage() {
                             placeholder="Enter TV serial" 
                             value={tvSerial}
                             onChange={(e) => setTvSerial(e.target.value)}
+                        />
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="pcb-no">PCB No.</Label>
+                        <Input 
+                            id="pcb-no" 
+                            placeholder="Enter PCB number" 
+                            value={pcbNo}
+                            onChange={(e) => setPcbNo(e.target.value)}
                         />
                     </div>
                     <Button className="w-full" onClick={handleAddEntry}>
